@@ -880,8 +880,6 @@ The project maintains its core data-generation, validation, modeling, and report
 
 ## 18.1 Project Structure
 
-The repository is organized into data, metadata, source code, tests, and reports.
-
 ```text
 MedRisk/
 |
@@ -896,20 +894,53 @@ MedRisk/
 |-- reports/
 |   |-- modeling/
 |   |   |-- plots/
+|   |   |   |-- calibration_curves.png
+|   |   |   |-- recalibration_comparison.png
+|   |   |
+|   |   |-- A1_Logistic_threshold_validation.csv
+|   |   |-- A2_RandomForest_threshold_validation.csv
+|   |   |-- B1_Logistic_threshold_validation.csv
+|   |   |-- B2_RandomForest_threshold_validation.csv
+|   |   |-- Model_A_age_group_performance.csv
+|   |   |-- Model_A_error_analysis.csv
+|   |   |-- Model_A_permutation_importance.csv
+|   |   |-- Model_A_permutation_importance.png
+|   |   |-- Model_A_region_performance.csv
+|   |   |-- Model_A_sex_performance.csv
+|   |   |-- Model_B_age_group_performance.csv
+|   |   |-- Model_B_error_analysis.csv
+|   |   |-- Model_B_permutation_importance.csv
+|   |   |-- Model_B_permutation_importance.png
+|   |   |-- Model_B_region_performance.csv
+|   |   |-- Model_B_sex_performance.csv
 |   |   |-- baseline_model_comparison.csv
-|   |   |-- calibration_metrics.csv
 |   |   |-- calibration_curve_data.json
-|   |   |-- subgroup analysis outputs
-|   |   |-- threshold validation outputs
-|   |   |-- feature importance outputs
+|   |   |-- calibration_metrics.csv
+|   |   |-- recalibration_comparison.csv
+|   |   |-- threshold_tuned_comparison.csv
 |   |
 |   |-- validation_report.json
 |
 |-- src/
 |   |-- data_generation/
+|   |   |-- generate_dataset.py
+|   |
 |   |-- eda/
+|   |   |-- __init__.py
+|   |   |-- 01_exploratory_data_analysis.py
+|   |   |-- eda.py
+|   |
 |   |-- modeling/
+|   |   |-- calibration_analysis.py
+|   |   |-- feature_analysis.py
+|   |   |-- feature_config.py
+|   |   |-- probability_recalibration.py
+|   |   |-- subgroup_analysis.py
+|   |   |-- threshold_analysis.py
+|   |   |-- train_baselines.py
+|   |
 |   |-- validation/
+|       |-- validate_dataset.py
 |
 |-- tests/
 |   |-- test_dataset.py
@@ -918,76 +949,84 @@ MedRisk/
 |-- CITATION.cff
 |-- LICENSE
 |-- README.md
+|-- MedRisk_Final_Technical_Report.md
 |-- requirements.txt
 |-- requirements-dev.txt
-|-- MedRisk_Final_Technical_Report.md
 ```
 
-**Model artifacts:** Trained `.joblib` files are generated and retained locally under `models/`. They are excluded from the public Git repository through `.gitignore` because they can be regenerated using the documented modeling workflow.
-
-The public repository contains the dataset, metadata, source code, tests, experiment reports, evaluation outputs, and plots needed to understand the project and rerun its documented workflow.
+**Note:** Trained `.joblib` model files are generated locally and excluded from the public Git repository through `.gitignore`. They are not included in the published project tree.
 
 ## 18.2 Reproduction Commands
 
-Install dependencies:
+Run all commands from the project root directory.
+
+### Install dependencies
 
 ```powershell
 python -m pip install -r requirements-dev.txt
 ```
 
-Generate the dataset:
+### Generate the synthetic dataset
 
 ```powershell
 python src/data_generation/generate_dataset.py
 ```
 
-Validate the dataset:
+### Validate the dataset
 
 ```powershell
 python src/validation/validate_dataset.py
 ```
 
-Run automated tests:
+### Run automated tests
 
 ```powershell
 python -m pytest -v
 ```
 
-Run baseline modeling:
+### Run exploratory data analysis
+
+```powershell
+python src/eda/01_exploratory_data_analysis.py
+```
+
+### Run baseline modeling
 
 ```powershell
 python src/modeling/train_baselines.py
 ```
 
-Run threshold optimization:
+### Run threshold optimization
 
 ```powershell
 python src/modeling/threshold_analysis.py
 ```
 
-Run feature importance and error analysis:
+### Run feature importance and error analysis
 
 ```powershell
 python src/modeling/feature_analysis.py
 ```
 
-Run subgroup analysis:
+### Run subgroup analysis
 
 ```powershell
 python src/modeling/subgroup_analysis.py
 ```
 
-Run calibration analysis:
+### Run calibration analysis
 
 ```powershell
 python src/modeling/calibration_analysis.py
 ```
 
-Run probability recalibration:
+### Run probability recalibration
 
 ```powershell
 python src/modeling/probability_recalibration.py
 ```
+
+**Reproducibility note:** The dataset generator recreates the synthetic dataset using the documented generation configuration and seed. Run the modeling scripts in the documented sequence, beginning with baseline modeling. Model evaluation results must be interpreted in the context of the synthetic data-generation process.
 
 ## 18.3 Reproducibility Requirements
 

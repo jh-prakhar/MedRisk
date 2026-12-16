@@ -247,12 +247,30 @@ MedRisk/
 |-- reports/
 |   |-- modeling/
 |   |   |-- plots/
+|   |   |   |-- calibration_curves.png
+|   |   |   |-- recalibration_comparison.png
+|   |   |
+|   |   |-- A1_Logistic_threshold_validation.csv
+|   |   |-- A2_RandomForest_threshold_validation.csv
+|   |   |-- B1_Logistic_threshold_validation.csv
+|   |   |-- B2_RandomForest_threshold_validation.csv
+|   |   |-- Model_A_age_group_performance.csv
+|   |   |-- Model_A_error_analysis.csv
+|   |   |-- Model_A_permutation_importance.csv
+|   |   |-- Model_A_permutation_importance.png
+|   |   |-- Model_A_region_performance.csv
+|   |   |-- Model_A_sex_performance.csv
+|   |   |-- Model_B_age_group_performance.csv
+|   |   |-- Model_B_error_analysis.csv
+|   |   |-- Model_B_permutation_importance.csv
+|   |   |-- Model_B_permutation_importance.png
+|   |   |-- Model_B_region_performance.csv
+|   |   |-- Model_B_sex_performance.csv
 |   |   |-- baseline_model_comparison.csv
-|   |   |-- calibration_metrics.csv
 |   |   |-- calibration_curve_data.json
-|   |   |-- subgroup analysis outputs
-|   |   |-- threshold validation outputs
-|   |   |-- feature importance outputs
+|   |   |-- calibration_metrics.csv
+|   |   |-- recalibration_comparison.csv
+|   |   |-- threshold_tuned_comparison.csv
 |   |
 |   |-- validation_report.json
 |
@@ -261,15 +279,18 @@ MedRisk/
 |   |   |-- generate_dataset.py
 |   |
 |   |-- eda/
+|   |   |-- __init__.py
+|   |   |-- 01_exploratory_data_analysis.py
+|   |   |-- eda.py
 |   |
 |   |-- modeling/
-|   |   |-- feature_config.py
-|   |   |-- train_baselines.py
-|   |   |-- threshold_analysis.py
-|   |   |-- feature_analysis.py
-|   |   |-- subgroup_analysis.py
 |   |   |-- calibration_analysis.py
+|   |   |-- feature_analysis.py
+|   |   |-- feature_config.py
 |   |   |-- probability_recalibration.py
+|   |   |-- subgroup_analysis.py
+|   |   |-- threshold_analysis.py
+|   |   |-- train_baselines.py
 |   |
 |   |-- validation/
 |       |-- validate_dataset.py
@@ -281,9 +302,9 @@ MedRisk/
 |-- CITATION.cff
 |-- LICENSE
 |-- README.md
+|-- MedRisk_Final_Technical_Report.md
 |-- requirements.txt
 |-- requirements-dev.txt
-|-- MedRisk_Final_Technical_Report.md
 ```
 
 **Note:** Trained `.joblib` model files are generated locally and excluded from the public Git repository. They are not included in the published project tree.
@@ -450,3 +471,4 @@ See the repository's `LICENSE` file for licensing terms.
 ## Disclaimer
 
 MedRisk v1.0 is an educational and experimental synthetic Data Science project. It is not a medical device, diagnostic tool, or clinically validated diabetes risk prediction system. All data and predictions are synthetic and must not be used for real medical decisions.
+The public repository includes the synthetic dataset, metadata, source code, automated tests, experiment reports, evaluation outputs, and plots required to understand and reproduce the documented workflow.
