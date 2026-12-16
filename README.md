@@ -2,8 +2,8 @@
 ### Synthetic Clinical Dataset & Diabetes Risk Prediction
 
 <p align="center">
-  <strong>An end-to-end Data Science and Machine Learning project</strong><br>
-  Synthetic data generation · Data validation · EDA · Classification · Calibration
+  <strong>An end-to-end Data Science and Machine Learning research project</strong><br>
+  Synthetic Data Generation | Data Validation | EDA | Classification | Calibration
 </p>
 
 ---
@@ -12,7 +12,7 @@
 
 MedRisk is an end-to-end Data Science project focused on developing a synthetic healthcare dataset and evaluating machine learning approaches for diabetes risk prediction.
 
-The project demonstrates a complete experimental workflow, from synthetic data generation and automated quality checks to model development, threshold optimization, feature importance, subgroup evaluation, and probability calibration.
+The project demonstrates an experimental workflow covering synthetic data generation, automated data quality checks, exploratory data analysis, model development, threshold optimization, feature importance, subgroup evaluation, and probability calibration.
 
 **Important:** MedRisk uses entirely synthetic data. It is an educational and experimental project, not a clinically validated diagnostic or screening system.
 
@@ -23,18 +23,16 @@ The project demonstrates a complete experimental workflow, from synthetic data g
 | Dataset | MedRisk Synthetic Diabetes Risk Dataset |
 | Version | 1.0.0 |
 | Records | 20,000 |
-| Features and fields | 30 columns |
+| Columns | 30 |
 | Target | `diabetes_status` |
-| Positive class prevalence | 20.28% |
+| Synthetic positive-class prevalence | 20.28% |
 | Machine learning task | Binary classification |
-| Models | Logistic Regression, Random Forest |
+| Algorithms | Logistic Regression, Random Forest |
 | Validation checks | 24/24 passed |
 | Automated tests | 11/11 passed |
 | Random seed | 42 |
 
 ## Machine Learning Workflow
-
-The project follows a structured machine learning pipeline:
 
 ```mermaid
 flowchart TD
@@ -81,7 +79,7 @@ The target variable is `diabetes_status`:
 | Negative | 79.72% |
 | Positive | 20.28% |
 
-The positive class prevalence is a synthetic design choice, not an estimate of real-world diabetes prevalence.
+The positive-class prevalence is a synthetic design choice, not an estimate of real-world diabetes prevalence.
 
 ## Feature Configurations
 
@@ -114,6 +112,8 @@ Four baseline classifiers were evaluated using a stratified 80/20 train-test spl
 | B1 | Logistic Regression | 0.9135 | 0.7309 | 0.9075 | 0.8097 | 0.9739 | 0.9238 |
 | B2 | Random Forest | 0.9348 | 0.8429 | 0.8335 | 0.8382 | 0.9701 | 0.9091 |
 
+Metrics are rounded to four decimal places. B2 accuracy is 0.93475 in the experiment output.
+
 ### Threshold Optimization
 
 Classification thresholds were optimized using validation data to maximize F1-score.
@@ -127,7 +127,7 @@ Classification thresholds were optimized using validation data to maximize F1-sc
 
 Threshold selection changes the precision-recall trade-off. It does not change the underlying ROC-AUC or PR-AUC ranking metrics.
 
-These thresholds are experimental, not clinically approved.
+These thresholds are experimental and have not been clinically approved.
 
 ## Feature Importance
 
@@ -155,6 +155,24 @@ Permutation importance was used to investigate the contribution of individual fe
 
 Importance values represent predictive contribution within this experiment, not causal relationships.
 
+## Visual Results
+
+### Model A — Feature Importance
+
+![Model A Permutation Importance](reports/modeling/Model_A_permutation_importance.png)
+
+### Model B — Feature Importance
+
+![Model B Permutation Importance](reports/modeling/Model_B_permutation_importance.png)
+
+### Calibration Curves
+
+![Calibration Curves](reports/modeling/plots/calibration_curves.png)
+
+### Probability Recalibration Comparison
+
+![Recalibration Comparison](reports/modeling/plots/recalibration_comparison.png)
+
 ## Probability Calibration
 
 Sigmoid probability recalibration was performed for both Logistic Regression models using five-fold cross-validation on training data.
@@ -170,7 +188,7 @@ These results do not establish reliable clinical probabilities.
 
 ## Subgroup Analysis
 
-Model performance was also examined across:
+Model performance was examined across:
 
 - Sex
 - Age groups
@@ -190,16 +208,16 @@ The dataset was evaluated using a dedicated validation script.
 
 Validation included:
 
-- Dataset dimensions and schema.
-- Unique patient identifiers.
-- Duplicate records.
-- Binary target validity.
-- Target prevalence.
-- Numerical ranges.
-- Categorical values.
-- Structural missingness.
-- Missingness bounds.
-- Selected feature relationships.
+- Dataset dimensions and schema
+- Unique patient identifiers
+- Duplicate records
+- Binary target validity
+- Target prevalence
+- Numerical ranges
+- Categorical values
+- Structural missingness
+- Missingness bounds
+- Selected feature relationships
 
 ### Automated Testing
 
@@ -216,72 +234,67 @@ These tests validate dataset generation and construction rules, not clinical val
 ## Project Structure
 
 ```text
-diabetes/
-│
-├── data/
-│   └── raw/
-│       └── medrisk_synthetic_diabetes.csv
-│
-├── metadata/
-│   ├── data_dictionary.csv
-│   └── generation_metadata.json
-│
-├── models/
-│   ├── A1_Logistic_Regression_sigmoid_calibrated.joblib
-│   ├── A1_Logistic_threshold_tuned.joblib
-│   ├── A2_Random_Forest.joblib
-│   ├── B1_Logistic_Regression_sigmoid_calibrated.joblib
-│   ├── B1_Logistic_threshold_tuned.joblib
-│   └── B2_Random_Forest.joblib
-│
-├── reports/
-│   ├── modeling/
-│   │   ├── plots/
-│   │   ├── baseline_model_comparison.csv
-│   │   ├── calibration_metrics.csv
-│   │   ├── calibration_curve_data.json
-│   │   ├── subgroup analysis outputs
-│   │   ├── threshold validation outputs
-│   │   └── feature importance outputs
-│   │
-│   └── validation_report.json
-│
-├── src/
-│   ├── data_generation/
-│   │   └── generate_dataset.py
-│   │
-│   ├── eda/
-│   │
-│   ├── modeling/
-│   │   ├── feature_config.py
-│   │   ├── train_baselines.py
-│   │   ├── threshold_analysis.py
-│   │   ├── feature_analysis.py
-│   │   ├── subgroup_analysis.py
-│   │   ├── calibration_analysis.py
-│   │   └── probability_recalibration.py
-│   │
-│   └── validation/
-│       └── validate_dataset.py
-│
-├── tests/
-│   └── test_dataset.py
-│
-├── CITATION.cff
-├── LICENSE
-├── README.md
-├── requirements.txt
-├── requirements-dev.txt
-└── MedRisk_Final_Technical_Report.md
+MedRisk/
+|
+|-- data/
+|   |-- raw/
+|       |-- medrisk_synthetic_diabetes.csv
+|
+|-- metadata/
+|   |-- data_dictionary.csv
+|   |-- generation_metadata.json
+|
+|-- reports/
+|   |-- modeling/
+|   |   |-- plots/
+|   |   |-- baseline_model_comparison.csv
+|   |   |-- calibration_metrics.csv
+|   |   |-- calibration_curve_data.json
+|   |   |-- subgroup analysis outputs
+|   |   |-- threshold validation outputs
+|   |   |-- feature importance outputs
+|   |
+|   |-- validation_report.json
+|
+|-- src/
+|   |-- data_generation/
+|   |   |-- generate_dataset.py
+|   |
+|   |-- eda/
+|   |
+|   |-- modeling/
+|   |   |-- feature_config.py
+|   |   |-- train_baselines.py
+|   |   |-- threshold_analysis.py
+|   |   |-- feature_analysis.py
+|   |   |-- subgroup_analysis.py
+|   |   |-- calibration_analysis.py
+|   |   |-- probability_recalibration.py
+|   |
+|   |-- validation/
+|       |-- validate_dataset.py
+|
+|-- tests/
+|   |-- test_dataset.py
+|
+|-- .gitignore
+|-- CITATION.cff
+|-- LICENSE
+|-- README.md
+|-- requirements.txt
+|-- requirements-dev.txt
+|-- MedRisk_Final_Technical_Report.md
 ```
+
+**Note:** Trained `.joblib` model files are generated locally and excluded from the public Git repository. They are not included in the published project tree.
 
 ## Installation
 
 Clone the repository:
 
 ```powershell
-git clone <repository-url>
-cd diabetes
+git clone https://github.com/jh-prakhar/MedRisk.git
+cd MedRisk
 ```
 
 Install dependencies:
@@ -325,43 +338,49 @@ python src/validation/validate_dataset.py
 python -m pytest -v
 ```
 
-### 4. Train baseline models
+### 4. Run exploratory data analysis
+
+```powershell
+python src/eda/01_exploratory_data_analysis.py
+```
+
+### 5. Train baseline models
 
 ```powershell
 python src/modeling/train_baselines.py
 ```
 
-### 5. Perform threshold optimization
+### 6. Perform threshold optimization
 
 ```powershell
 python src/modeling/threshold_analysis.py
 ```
 
-### 6. Perform feature importance analysis
+### 7. Perform feature importance analysis
 
 ```powershell
 python src/modeling/feature_analysis.py
 ```
 
-### 7. Perform subgroup analysis
+### 8. Perform subgroup analysis
 
 ```powershell
 python src/modeling/subgroup_analysis.py
 ```
 
-### 8. Perform calibration analysis
+### 9. Perform calibration analysis
 
 ```powershell
 python src/modeling/calibration_analysis.py
 ```
 
-### 9. Perform probability recalibration
+### 10. Perform probability recalibration
 
 ```powershell
 python src/modeling/probability_recalibration.py
 ```
 
-The modeling scripts generate model artifacts and experiment outputs under `models/` and `reports/modeling/`.
+The modeling scripts generate model artifacts and experiment outputs under `models/` and `reports/modeling/`. Model artifacts are generated locally and are not tracked in Git.
 
 ## Reproducibility
 
@@ -387,6 +406,8 @@ reports/validation_report.json
 
 For reproducible modeling experiments, use the documented feature configuration, split settings, scripts, and compatible package versions.
 
+The dependency files specify minimum package versions rather than a fully locked environment. Exact package versions may therefore vary between installations.
+
 ## Limitations and Responsible Use
 
 This project has several important limitations:
@@ -407,14 +428,14 @@ This project has several important limitations:
 
 Potential improvements include:
 
-- External validation using appropriately governed real-world datasets.
-- More realistic missingness mechanisms.
-- Temporal validation and distribution-shift analysis.
-- Confidence intervals for model and subgroup metrics.
-- More extensive subgroup calibration evaluation.
-- Cost-sensitive threshold selection.
-- Improved automated tests for modeling pipelines.
-- Experiment tracking and environment versioning.
+- External validation using appropriately governed real-world datasets
+- More realistic missingness mechanisms
+- Temporal validation and distribution-shift analysis
+- Confidence intervals for model and subgroup metrics
+- More extensive subgroup calibration evaluation
+- Cost-sensitive threshold selection
+- Improved automated tests for modeling pipelines
+- Experiment tracking and environment versioning
 
 ## Documentation
 
@@ -428,8 +449,4 @@ See the repository's `LICENSE` file for licensing terms.
 
 ## Disclaimer
 
-MedRisk v1.0 is an educational and experimental synthetic Data Science project.
-
-It is not a medical device, diagnostic tool, or clinically validated diabetes risk prediction system.
-
-All data and predictions are synthetic and must not be used for real medical decisions.
+MedRisk v1.0 is an educational and experimental synthetic Data Science project. It is not a medical device, diagnostic tool, or clinically validated diabetes risk prediction system. All data and predictions are synthetic and must not be used for real medical decisions.
