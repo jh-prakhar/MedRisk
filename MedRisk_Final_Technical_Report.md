@@ -880,65 +880,52 @@ The project maintains its core data-generation, validation, modeling, and report
 
 ## 18.1 Project Structure
 
+The repository is organized into data, metadata, source code, tests, and reports.
+
 ```text
-diabetes/
-│
-├── data/
-│   └── raw/
-│       └── medrisk_synthetic_diabetes.csv
-│
-├── metadata/
-│   ├── data_dictionary.csv
-│   └── generation_metadata.json
-│
-├── models/
-│   ├── A1_Logistic_Regression_sigmoid_calibrated.joblib
-│   ├── A1_Logistic_threshold_tuned.joblib
-│   ├── A2_Random_Forest.joblib
-│   ├── B1_Logistic_Regression_sigmoid_calibrated.joblib
-│   ├── B1_Logistic_threshold_tuned.joblib
-│   └── B2_Random_Forest.joblib
-│
-├── reports/
-│   ├── modeling/
-│   │   ├── plots/
-│   │   ├── baseline_model_comparison.csv
-│   │   ├── calibration_metrics.csv
-│   │   ├── calibration_curve_data.json
-│   │   ├── subgroup performance outputs
-│   │   ├── threshold validation outputs
-│   │   ├── feature importance outputs
-│   │   └── error analysis outputs
-│   │
-│   └── validation_report.json
-│
-├── src/
-│   ├── data_generation/
-│   │   └── generate_dataset.py
-│   │
-│   ├── eda/
-│   │
-│   ├── modeling/
-│   │   ├── feature_config.py
-│   │   ├── train_baselines.py
-│   │   ├── threshold_analysis.py
-│   │   ├── feature_analysis.py
-│   │   ├── subgroup_analysis.py
-│   │   ├── calibration_analysis.py
-│   │   └── probability_recalibration.py
-│   │
-│   └── validation/
-│       └── validate_dataset.py
-│
-├── tests/
-│   └── test_dataset.py
-│
-├── CITATION.cff
-├── LICENSE
-├── README.md
-├── requirements.txt
-├── requirements-dev.txt
-└── MedRisk_Final_Technical_Report.md
+MedRisk/
+|
+|-- data/
+|   |-- raw/
+|       |-- medrisk_synthetic_diabetes.csv
+|
+|-- metadata/
+|   |-- data_dictionary.csv
+|   |-- generation_metadata.json
+|
+|-- reports/
+|   |-- modeling/
+|   |   |-- plots/
+|   |   |-- baseline_model_comparison.csv
+|   |   |-- calibration_metrics.csv
+|   |   |-- calibration_curve_data.json
+|   |   |-- subgroup analysis outputs
+|   |   |-- threshold validation outputs
+|   |   |-- feature importance outputs
+|   |
+|   |-- validation_report.json
+|
+|-- src/
+|   |-- data_generation/
+|   |-- eda/
+|   |-- modeling/
+|   |-- validation/
+|
+|-- tests/
+|   |-- test_dataset.py
+|
+|-- .gitignore
+|-- CITATION.cff
+|-- LICENSE
+|-- README.md
+|-- requirements.txt
+|-- requirements-dev.txt
+|-- MedRisk_Final_Technical_Report.md
+```
+
+**Model artifacts:** Trained `.joblib` files are generated and retained locally under `models/`. They are excluded from the public Git repository through `.gitignore` because they can be regenerated using the documented modeling workflow.
+
+The public repository contains the dataset, metadata, source code, tests, experiment reports, evaluation outputs, and plots needed to understand the project and rerun its documented workflow.
 ```
 
 ## 18.2 Reproduction Commands
