@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "If you use this dataset, cite the MedRisk dataset release."
+title: "MedRisk Synthetic Diabetes Risk Dataset"
+version: 1.0.0
+date-released: 2026-12-16
+type: dataset

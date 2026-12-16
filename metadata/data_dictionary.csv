@@ -1,0 +1,31 @@
+column,data_type,description,units_or_values,model_usage
+patient_id,string,Synthetic unique ID,MR + seed + row number,Identifier; exclude from model
+age,integer,Age in years,18–80,Model A and B
+sex,category,Synthetic sex category,Female; Male,Model A and B
+region,category,Synthetic broad world region,9 predefined regions,Model A and B
+family_history,binary,Synthetic family history of diabetes,0 = No; 1 = Yes,Model A and B
+bmi,float,Body mass index,kg/m²; configured 16–48,Model A and B
+waist_circumference,float,Waist circumference,cm; configured 55–145,Model A and B
+systolic_bp,integer,Systolic blood pressure,mmHg; configured 85–210,Model A and B
+diastolic_bp,integer,Diastolic blood pressure,mmHg; configured 45–125,Model A and B
+physical_activity,category,Synthetic activity level,Low; Moderate; High,Model A and B
+sedentary_hours,float,Daily sedentary time,Hours/day; 1–14,Model A and B
+diet_quality,category,Coarse synthetic diet-quality category,Poor; Average; Good,Model A and B
+sugary_drinks_weekly,integer,Weekly sugary-drink count,0–25,Model A and B
+smoking_status,category,Synthetic smoking category,Never; Former; Current,Model A and B
+alcohol_frequency,category,Synthetic alcohol-frequency category,Never; Occasional; Frequent,Model A and B
+sleep_hours,float,Average sleep duration,Hours/day; 3.5–10.5,Model A and B
+gestational_diabetes_history,binary/NA,Synthetic history; structurally NA for male records,0; 1; NA,Model A and B
+pcos_history,binary/NA,Synthetic PCOS history; structurally NA for male records,0; 1; NA,Model A and B
+hypertension_history,binary,Synthetic hypertension history,0 = No; 1 = Yes,Model A and B
+cardiovascular_history,binary,Synthetic cardiovascular history,0 = No; 1 = Yes,Model A and B
+hba1c,float,Synthetic glycated hemoglobin measurement,%; configured 4–13.5,Model B only
+fasting_glucose,float,Synthetic fasting glucose measurement,mg/dL; configured 55–300,Model B only
+ogtt_2hr,float,Synthetic 2-hour oral glucose tolerance measurement,mg/dL; configured 65–400,Model B only
+total_cholesterol,float,Synthetic total cholesterol,mg/dL; configured 90–360,Model B only
+hdl,float,Synthetic HDL cholesterol,mg/dL; configured 15–110,Model B only
+ldl,float,Synthetic LDL cholesterol,mg/dL; configured 25–280,Model B only
+triglycerides,float,Synthetic triglycerides,mg/dL; configured 35–600,Model B only
+creatinine,float,Synthetic serum creatinine,mg/dL; configured 0.25–4,Model B only
+metabolic_risk_score,float,Internal synthetic latent-risk-derived score,Arbitrary simulation scale,Exclude from all models; generator transparency only
+diabetes_status,binary,Synthetic target generated probabilistically from latent non-lab risk mechanism,0 = Synthetic negative; 1 = Synthetic positive,Target; never use as input

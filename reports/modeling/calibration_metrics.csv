@@ -1,0 +1,3 @@
+model,brier_score,log_loss
+A1_Logistic_Regression,0.1886677184508789,0.5563961465346658
+B1_Logistic_Regression,0.0630297809254463,0.21214893225900716

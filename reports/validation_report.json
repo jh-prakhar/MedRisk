@@ -1,0 +1,136 @@
+{
+  "passed": true,
+  "checks_passed": 24,
+  "checks_total": 24,
+  "target_prevalence": 0.2028,
+  "missingness_by_column": {
+    "gestational_diabetes_history": 0.49085,
+    "pcos_history": 0.49085,
+    "ogtt_2hr": 0.12355,
+    "hba1c": 0.0762,
+    "fasting_glucose": 0.0547,
+    "triglycerides": 0.0541,
+    "total_cholesterol": 0.045,
+    "ldl": 0.0443,
+    "hdl": 0.0421,
+    "creatinine": 0.0357,
+    "waist_circumference": 0.03395,
+    "sleep_hours": 0.0264,
+    "physical_activity": 0.0246,
+    "diet_quality": 0.0192,
+    "smoking_status": 0.0,
+    "sugary_drinks_weekly": 0.0,
+    "sedentary_hours": 0.0,
+    "diastolic_bp": 0.0,
+    "systolic_bp": 0.0,
+    "region": 0.0,
+    "family_history": 0.0,
+    "bmi": 0.0,
+    "age": 0.0,
+    "patient_id": 0.0,
+    "sex": 0.0,
+    "alcohol_frequency": 0.0,
+    "hypertension_history": 0.0,
+    "cardiovascular_history": 0.0,
+    "metabolic_risk_score": 0.0,
+    "diabetes_status": 0.0
+  },
+  "checks": {
+    "exact_row_count": {
+      "passed": true,
+      "detail": "rows=20000; expected=20000"
+    },
+    "exact_column_count": {
+      "passed": true,
+      "detail": "columns=30; expected=30"
+    },
+    "column_schema": {
+      "passed": true,
+      "detail": "Column names and order match schema."
+    },
+    "unique_patient_ids": {
+      "passed": true,
+      "detail": "unique=20000; rows=20000"
+    },
+    "no_exact_duplicate_rows": {
+      "passed": true,
+      "detail": "duplicates=0"
+    },
+    "target_binary": {
+      "passed": true,
+      "detail": "Target values must be 0/1."
+    },
+    "target_prevalence_range": {
+      "passed": true,
+      "detail": "observed positive rate=20.280%"
+    },
+    "age_range": {
+      "passed": true,
+      "detail": "Age must be 18\u201380."
+    },
+    "bmi_range": {
+      "passed": true,
+      "detail": "BMI must be 16\u201348."
+    },
+    "waist_range": {
+      "passed": true,
+      "detail": "Waist must be 55\u2013145 cm."
+    },
+    "systolic_bp_range": {
+      "passed": true,
+      "detail": "Systolic BP must be 85\u2013210."
+    },
+    "diastolic_bp_range": {
+      "passed": true,
+      "detail": "Diastolic BP must be 45\u2013125."
+    },
+    "hba1c_range": {
+      "passed": true,
+      "detail": "HbA1c must be 4\u201313.5%."
+    },
+    "fasting_glucose_range": {
+      "passed": true,
+      "detail": "Fasting glucose must be 55\u2013300 mg/dL."
+    },
+    "ogtt_range": {
+      "passed": true,
+      "detail": "2h OGTT must be 65\u2013400 mg/dL."
+    },
+    "hdl_range": {
+      "passed": true,
+      "detail": "HDL must be 15\u2013110 mg/dL."
+    },
+    "ldl_range": {
+      "passed": true,
+      "detail": "LDL must be 25\u2013280 mg/dL."
+    },
+    "triglyceride_range": {
+      "passed": true,
+      "detail": "Triglycerides must be 35\u2013600 mg/dL."
+    },
+    "creatinine_range": {
+      "passed": true,
+      "detail": "Creatinine must be 0.25\u20134 mg/dL."
+    },
+    "female_only_gestational_history": {
+      "passed": true,
+      "detail": "Male records must have structural NA."
+    },
+    "female_only_pcos_history": {
+      "passed": true,
+      "detail": "Male records must have structural NA."
+    },
+    "missingness_present_and_bounded": {
+      "passed": true,
+      "detail": "maximum non-structural missingness=12.35%; structural NA in sex-specific history fields excluded"
+    },
+    "bmi_waist_positive_correlation": {
+      "passed": true,
+      "detail": "Pearson correlation=0.833"
+    },
+    "glycemic_measurements_correlated": {
+      "passed": true,
+      "detail": "Pearson correlation=0.675"
+    }
+  }
+}
