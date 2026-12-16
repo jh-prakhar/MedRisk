@@ -926,7 +926,6 @@ MedRisk/
 **Model artifacts:** Trained `.joblib` files are generated and retained locally under `models/`. They are excluded from the public Git repository through `.gitignore` because they can be regenerated using the documented modeling workflow.
 
 The public repository contains the dataset, metadata, source code, tests, experiment reports, evaluation outputs, and plots needed to understand the project and rerun its documented workflow.
-```
 
 ## 18.2 Reproduction Commands
 
