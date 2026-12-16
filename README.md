@@ -6,6 +6,9 @@
   Synthetic Data Generation | Data Validation | EDA | Classification | Calibration
 </p>
 
+## VISUAL OVERVIEW
+![](reports/modeling/plots/Visual_Overview.png)
+
 ---
 
 ## Project Overview
